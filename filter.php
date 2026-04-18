@@ -1,5 +1,4 @@
 <?php
-
 // This file is part of Moodle - http://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
@@ -24,4 +23,3 @@
  */
 
 class_alias(\filter_checklist\text_filter::class, \filter_checklist::class);
-

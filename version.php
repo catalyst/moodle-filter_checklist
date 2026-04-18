@@ -25,10 +25,10 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'filter_checklist';
-$plugin->version = 2022051700;
-$plugin->release = 2022051700;
-$plugin->requires = 2020060900;
+$plugin->version = 2026041800;
+$plugin->release = '1.1.0';
+$plugin->requires = 2024100700;
 $plugin->maturity = MATURITY_STABLE;
-$plugin->dependencies = array(
-    'mod_checklist' => 2022012200
-);
+$plugin->dependencies = [
+    'mod_checklist' => 2022012200,
+];
