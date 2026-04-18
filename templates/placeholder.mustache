@@ -1,0 +1,49 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template filter_checklist/placeholder
+
+    Lazy-load placeholder rendered by filter_checklist in place of an embedded
+    checklist. Hydrated at runtime by the filter_checklist/lazy_loader AMD
+    module when the element scrolls into view.
+
+    Context variables required:
+      * cmid      int  Course module id of the target checklist.
+      * contextid int  Context id for core_get_fragment.
+      * name      str  Original token name (for diagnostics / retry UI).
+      * viewurl   str  Absolute URL to the mod_checklist view page (noscript fallback).
+
+    Example context (json):
+    {
+        "cmid": 42,
+        "contextid": 123,
+        "name": "My checklist",
+        "viewurl": "https://example.org/mod/checklist/view.php?id=42"
+    }
+}}
+<div id="filter_checklist">
+    <div class="filter-checklist-placeholder"
+         data-filter-checklist-cmid="{{cmid}}"
+         data-filter-checklist-contextid="{{contextid}}"
+         data-filter-checklist-name="{{name}}"
+         aria-busy="true">
+        <div class="filter-checklist-loading">{{#str}}loading, filter_checklist{{/str}}</div>
+        <noscript>
+            <a href="{{viewurl}}">{{#str}}viewchecklist, filter_checklist{{/str}}</a>
+        </noscript>
+    </div>
+</div>

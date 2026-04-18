@@ -1,4 +1,5 @@
 #filter_checklist .checklistbox {
+    /* stylelint-disable-next-line declaration-no-important */
     padding: 0 !important;
 }
 
@@ -16,6 +17,7 @@
 
 #filter_checklist ol.checklist .itemheading {
     font-weight: 400;
+    /* stylelint-disable-next-line declaration-no-important */
     margin-left: 0 !important;
 }
 
@@ -34,4 +36,21 @@
 
 #filter_checklist > * {
     margin-top: 1rem;
+}
+
+#filter_checklist .filter-checklist-placeholder {
+    min-height: 80px;
+    padding: 1rem;
+    border: 1px dashed rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+#filter_checklist .filter-checklist-loading {
+    color: #666;
+    font-style: italic;
+}
+
+#filter_checklist .filter-checklist-error {
+    color: #a94442;
+    margin-bottom: 0.5rem;
 }

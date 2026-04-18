@@ -1,5 +1,4 @@
 <?php
-
 // This file is part of Moodle - http://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
@@ -26,18 +25,24 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
+    $settings->add(new admin_setting_configcheckbox(
+        'filter_checklist/lazyload',
+        new lang_string('lazyload', 'filter_checklist'),
+        new lang_string('lazyload_desc', 'filter_checklist'),
+        1
+    ));
 
     $settings->add(new admin_setting_configcheckbox(
         'filter_checklist/edit_checklist_from_filter',
         new lang_string('edit_checklist_from_filter', 'filter_checklist'),
         new lang_string('edit_checklist_from_filter_desc', 'filter_checklist'),
-        0)
-    );
+        0
+    ));
 
     $settings->add(new admin_setting_configtextarea(
         'filter_checklist/edit_button_help_message',
         new lang_string('edit_button_help_message', 'filter_checklist'),
         new lang_string('edit_button_help_message_desc', 'filter_checklist'),
-        '')
-    );
+        ''
+    ));
 }
